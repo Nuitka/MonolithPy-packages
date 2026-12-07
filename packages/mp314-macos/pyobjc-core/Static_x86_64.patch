@@ -1,7 +1,7 @@
 diff --git a/Modules/objc/libffi_extra.m b/Modules/objc/libffi_extra.m
 --- a/Modules/objc/libffi_extra.m
 +++ b/Modules/objc/libffi_extra.m
-@@ -75,29 +75,11 @@
+@@ -75,29 +75,11 @@ free_closure_from_codeloc(void* codeloc, ffi_cif** cif, void** userdata)
  {
      ffi_closure* cl;
  
@@ -35,7 +35,7 @@ diff --git a/Modules/objc/libffi_extra.m b/Modules/objc/libffi_extra.m
 diff --git a/setup.py b/setup.py
 --- a/setup.py
 +++ b/setup.py
-@@ -90,8 +90,6 @@
+@@ -91,8 +91,6 @@ CFLAGS = [
      "-Wshorten-64-to-32",
      # "-fsanitize=address", "-fsanitize=undefined", "-fno-sanitize=vptr",
      # "--analyze",
@@ -44,20 +44,7 @@ diff --git a/setup.py b/setup.py
      "-I/usr/include/ffi",
      "-fvisibility=hidden",
      "-g",
-@@ -683,8 +681,10 @@
-             filename = self.get_ext_filename(fullname)
-             full_path = os.path.join(self.build_lib, filename)
- 
--            if full_path not in prebuild_mtimes or (
--                prebuild_mtimes[full_path] != os.stat(full_path).st_mtime
-+            if os.path.exists(full_path) and (
-+                full_path not in prebuild_mtimes or (
-+                    prebuild_mtimes[full_path] != os.stat(full_path).st_mtime
-+                )
-             ):
-                 subprocess.check_call(["/usr/bin/dsymutil", "-q", full_path])
- 
-@@ -809,15 +809,6 @@
+@@ -840,15 +838,6 @@ setup(
              extra_compile_args=EXT_CFLAGS,
              extra_link_args=EXT_LDFLAGS,
          ),
@@ -73,3 +60,11 @@ diff --git a/setup.py b/setup.py
      ],
      cmdclass={
          "build_ext": oc_build_ext,
+@@ -856,7 +845,6 @@ setup(
+         "build_py": oc_build_py,
+         "test": oc_test,
+         "egg_info": oc_egg_info,
+-        "bdist_wheel": oc_bdist_wheel,
+     },
+     package_dir={"": "Lib", "PyObjCTest": "PyObjCTest"},
+     options={"egg_info": {"egg_base": "Lib"}},
